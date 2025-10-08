@@ -16,14 +16,22 @@ public class Employee
         get => _salary;
         set
         {
-            _salary = value;
-            if (_level.Equals("senior"))
+            if (value < 0)
+            {
+                Console.WriteLine("Need to enter a positive integer.");
+                Salary = SalaryManagement.ValidInteger();
+            }
+            else
+            {
+                _salary = value;
+            }
+            if (_level.Equals("Senior"))
             {
                 _salary = (int)Math.Ceiling(_salary * 1.15);
-            } else if (_level.Equals("junior"))
+            } else if (_level.Equals("Junior"))
             {
                 _salary = (int)Math.Ceiling(_salary * 0.85);
-            }
+            } 
         }
     }
     public static int Count = 0;
